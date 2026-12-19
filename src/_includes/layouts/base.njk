@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if title %}{{ title }} — {% endif %}TTFBLab</title>
+<meta name="description" content="{{ description or 'Independent infrastructure benchmarks. Measured, dated, signed. Not opined.' }}">
+<link rel="icon" href="{{ '/assets/favicon.svg' | url }}" type="image/svg+xml">
+<link rel="icon" href="{{ '/assets/favicon-32.png' | url }}" sizes="32x32" type="image/png">
+<link rel="icon" href="{{ '/assets/favicon-16.png' | url }}" sizes="16x16" type="image/png">
+<link rel="apple-touch-icon" href="{{ '/assets/apple-touch-icon-180.png' | url }}">
+<link rel="stylesheet" href="{{ '/css/site.css' | url }}">
+<script>
+// Set theme before first paint: stored choice wins, else system.
+(function () {
+  var t = localStorage.getItem('ttfblab-theme');
+  if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  document.documentElement.dataset.theme = t;
+})();
+</script>
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="{{ '/' | url }}" aria-label="TTFBLab home">{% include "wordmark.njk" %}</a>
+  <nav>
+    <a href="{{ '/results/' | url }}">Results</a>
+    <a href="{{ '/methodology/' | url }}">Methodology</a>
+    <a href="{{ '/blabs/' | url }}">Blabs</a>
+    <a href="{{ '/about/' | url }}">About</a>
+    <button id="theme-toggle" type="button" aria-label="Toggle light/dark theme" title="Toggle theme">◐</button>
+  </nav>
+</header>
+<main>
+{{ content | safe }}
+</main>
+<footer class="site-footer">
+  <p>Evidence: <a href="https://github.com/ttfblab/benchmarks/tree/{{ benchmarks.sha }}">ttfblab/benchmarks @ {{ benchmarks.sha.slice(0,7) }}</a>
+     &middot; results fetched {{ benchmarks.fetched_at | short(16) }}Z
+     &middot; every number traces to a signed commit.</p>
+  <p class="dim">TTFBLab &middot; independent infrastructure benchmarks &middot; the lab that talks.</p>
+</footer>
+<script src="{{ '/js/theme.js' | url }}" defer></script>
+</body>
+</html>

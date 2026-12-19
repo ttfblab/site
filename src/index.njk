@@ -1,0 +1,31 @@
+---
+layout: layouts/base.njk
+title: Independent infrastructure benchmarks
+---
+
+<div class="hero">
+<h1>Infrastructure numbers, with receipts.</h1>
+<p class="lede">TTFBLab measures hosting and infrastructure products directly — time-to-first-byte, load capacity, price-for-performance — from probes we run, against installs we own, on a fixed schedule. Every number carries its date, its method, and a signed commit you can fetch and check yourself.</p>
+
+<div class="kv">
+  <div class="cell"><b>{{ benchmarks.results[1].ttfb_ms.p95 | fmtMs }}</b><span>warm p95 TTFB, fly.io shared-cpu-1x (measured {{ benchmarks.results[1].generated_at | short(10) }})</span></div>
+  <div class="cell"><b>{{ benchmarks.results[1].ttfb_ms.max | fmtMs }}</b><span>worst request in the same window — the throttle cliff, shown, not hidden</span></div>
+  <div class="cell"><b>0%</b><span>numbers on this site without a public JSON result behind them</span></div>
+</div>
+
+<p><a href="{{ '/results/' | url }}">See the first measurement →</a></p>
+</div>
+
+<h2>How this works</h2>
+<p>One identical WordPress install per host under benchmark. A fixed harness measures TTFB cold and warm from declared probe regions. The raw results land in a public, append-only evidence repository whose commits are signed; this site renders from a pinned commit and prints the SHA in the footer. If the site and the repo disagree, the repo wins.</p>
+
+<p class="note card">Honesty rule: the pessimistic case stays on the page. A host that passes 95% of the window still shows its worst request. Bencharks without failure modes are marketing.</p>
+
+<h2>What gets measured</h2>
+<ul>
+  <li><b>Managed WordPress hosting</b> — TTFB cold/warm, sustained-load capacity at a stated latency budget (req/s before p95 exceeds 500ms), price-for-performance.</li>
+  <li><b>Self-hosting / VPS / CDN</b> — same harness, API-provisioned scratch instances, identical images.</li>
+  <li><b>AI infrastructure</b> — GPU $/token and availability, pricing-page diffs nightly.</li>
+</ul>
+
+<p class="dim">First host measured: fly.io (shared-cpu-1x 512MB, fra). The fleet and the roster grow as hosts are picked. Affiliate relationships, when they exist, are disclosed on the page they touch.</p>

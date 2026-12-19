@@ -1,0 +1,131 @@
+/* TTFBLab v1 — tokens from planning/brand/palette.md (locked 2026-12-18).
+   Two first-class themes; charts are token-authored (land later). */
+
+@font-face {
+  font-family: "IBM Plex Sans";
+  src: url("/fonts/ibm-plex-sans-700.woff2") format("woff2");
+  font-weight: 700; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("/fonts/ibm-plex-mono-400.woff2") format("woff2");
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("/fonts/inter-400.woff2") format("woff2");
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("/fonts/inter-600.woff2") format("woff2");
+  font-weight: 600; font-style: normal; font-display: swap;
+}
+
+:root, :root[data-theme="light"] {
+  --pink: #C81E5F;
+  --pink-strong: #E6398E;
+  --bg: #FFFFFF;
+  --surface: #FAF7F9;
+  --text: #1A1620;
+  --muted: #5C5560;
+  --border: #E9E2E7;
+  --series-2: #0891B2;
+  --series-3: #B45309;
+  --pass: #047857;
+  --fail: #B42318;
+}
+:root[data-theme="dark"] {
+  --pink: #FF5C8A;
+  --pink-strong: #E6398E;
+  --bg: #0E0C10;
+  --surface: #17121B;
+  --text: #F5F0F4;
+  --muted: #E8E2E8;
+  --border: #2A2330;
+  --series-2: #22D3EE;
+  --series-3: #FBBF24;
+  --pass: #34D399;
+  --fail: #FB7185;
+}
+
+* { box-sizing: border-box; }
+html { background: var(--bg); color: var(--text); }
+body {
+  margin: 0;
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 16px; line-height: 1.6;
+  font-feature-settings: "tnum";
+}
+
+h1, h2, h3, .brand, .wordmark text { font-family: "IBM Plex Sans", "Inter", sans-serif; }
+h1 { font-size: 1.9rem; line-height: 1.2; margin: 2rem 0 1rem; }
+h2 { font-size: 1.35rem; margin: 2.2rem 0 0.8rem; }
+code, pre, .mono { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 0.92em; }
+a { color: var(--pink); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.dim { color: var(--muted); }
+
+main {
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 4rem;
+}
+
+/* Header */
+.site-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0.9rem 1.25rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
+}
+.wordmark { height: 40px; width: auto; display: block; }
+.wordmark path { stroke: var(--pink); }
+.wordmark text { fill: var(--text); font-family: "IBM Plex Sans", sans-serif; }
+.wordmark .b-accent { fill: var(--pink); }
+.site-header nav { display: flex; gap: 1.1rem; align-items: center; }
+.site-header nav a { color: var(--text); }
+#theme-toggle {
+  background: none; border: 1px solid var(--border); color: var(--text);
+  border-radius: 4px; width: 2rem; height: 2rem; cursor: pointer; font-size: 0.9rem;
+}
+
+/* Footer */
+.site-footer {
+  border-top: 1px solid var(--border);
+  padding: 1rem 1.25rem 2rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.site-footer a { color: var(--muted); text-decoration: underline; }
+
+/* Cards + tables */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 1.1rem 1.25rem;
+  margin: 1rem 0;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 1rem 0;
+  font-size: 0.95rem;
+  font-variant-numeric: tabular-nums;
+}
+th, td { text-align: left; padding: 0.45rem 0.6rem; border-bottom: 1px solid var(--border); }
+th { color: var(--muted); font-weight: 600; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; }
+td.num, th.num { text-align: right; }
+.pass { color: var(--pass); font-weight: 600; }
+.fail { color: var(--fail); font-weight: 600; }
+
+.caveat { border-left: 3px solid var(--fail); }
+.note { border-left: 3px solid var(--series-2); }
+
+/* Home hero */
+.hero p.lede { font-size: 1.15rem; max-width: 44rem; }
+.kv { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 0.75rem; margin: 1.2rem 0; }
+.kv .cell { background: var(--surface); border: 1px solid var(--border); border-radius: 4px; padding: 0.7rem 0.9rem; }
+.kv .cell b { display: block; font-size: 1.25rem; font-family: "IBM Plex Sans", sans-serif; }
+.kv .cell span { font-size: 0.8rem; color: var(--muted); }

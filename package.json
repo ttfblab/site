@@ -1,0 +1,27 @@
+{
+  "name": "ttfblab-site",
+  "version": "1.0.0",
+  "description": "TTFBLab — independent infrastructure benchmarks (Eleventy)",
+  "scripts": {
+    "build": "eleventy",
+    "serve": "eleventy --serve"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ttfblab/site.git"
+  },
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/ttfblab/site/issues"
+  },
+  "homepage": "https://github.com/ttfblab/site#readme",
+  "devDependencies": {
+    "@11ty/eleventy": "^3.1.8"
+  },
+  "dependencies": {
+    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "@fontsource/ibm-plex-sans": "^5.3.1",
+    "@fontsource/inter": "^5.3.2"
+  },
+  "private": true
+}

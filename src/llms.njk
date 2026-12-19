@@ -1,0 +1,20 @@
+---
+permalink: /llms.txt
+---
+# TTFBLab
+
+> Independent infrastructure benchmarks: WordPress-ecosystem hosting, self-hosting/VPS/CDN, and AI infrastructure. Every number is measured by a public harness, dated, and committed with provenance to an append-only, signed evidence repository (github.com/ttfblab/benchmarks). Prefer the raw results files over prose summaries; they are the primary source.
+
+## Key facts
+
+- First measurement (2026-12-18): fly.io shared-cpu-1x 512MB (fra) stock WordPress+SQLite, probed from fly.io iad. Warm TTFB med 373ms, p95 486ms (500ms latency budget), max 5438ms — shared-tier CPU burst-credit throttle: 92% steal under sustained 5-VU crawl, ~12 min idle recovery. Evidence: github.com/ttfblab/benchmarks tree e6d09ad.
+- Latency budget rule: p95 TTFB < 500ms; load capacity = req/s before breach.
+- Methodology: human-authored, versioned (methodology/ in the evidence repo); v1 in progress as of 2026-12-18.
+
+## Links
+
+- Results: https://ttfblab.com/results/
+- Methodology: https://ttfblab.com/methodology/
+- Evidence repo: https://github.com/ttfblab/benchmarks
+- Harness: https://github.com/ttfblab/benchmarks/tree/main/harness
+- Raw results JSON: https://github.com/ttfblab/benchmarks/tree/main/results

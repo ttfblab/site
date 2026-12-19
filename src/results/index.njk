@@ -1,0 +1,37 @@
+---
+layout: layouts/base.njk
+title: Results
+description: Every measurement, with its raw evidence file. Rendered from ttfblab/benchmarks at a pinned commit.
+---
+
+<h1>Results</h1>
+<p>Rendered from <a href="https://github.com/ttfblab/benchmarks/tree/{{ benchmarks.sha }}/results">ttfblab/benchmarks @ {{ benchmarks.sha.slice(0,7) }}</a>. Each block links to the canonical JSON; the page is a view, the repo is the record.</p>
+
+{% for r in benchmarks.results %}
+<div class="card">
+  <h2 style="margin-top:0">{{ r.host }} — {{ r.scenario }} <span class="dim">({{ r.generated_at | short(16) }}Z)</span></h2>
+  <table>
+    <thead><tr><th>metric</th><th class="num">value</th><th>note</th></tr></thead>
+    <tbody>
+      <tr><td>median TTFB</td><td class="num">{{ r.ttfb_ms.med | fmtMs }}</td><td></td></tr>
+      <tr><td>p95 TTFB</td>
+          <td class="num {% if r.ttfb_ms.p95 < 500 %}pass{% else %}fail{% endif %}">{{ r.ttfb_ms.p95 | fmtMs }}</td>
+          <td>{% if r.ttfb_ms.p95 < 500 %}inside the 500ms latency budget{% else %}breaches the 500ms latency budget{% endif %}</td></tr>
+      <tr><td>max TTFB</td><td class="num">{{ r.ttfb_ms.max | fmtMs }}</td><td>worst request, kept on the page by rule</td></tr>
+      <tr><td>requests / failed</td><td class="num">{{ r.totals.requests }} / {{ r.totals.failed_ratio | fmtPct }}</td><td></td></tr>
+    </tbody>
+  </table>
+  <p class="dim" style="font-size:0.85rem">
+    Target {{ r.target.size }}, {{ r.target.region }} &middot; probe {{ r.probe.size }}, {{ r.probe.region }} ({{ r.probe.provider }}) &middot;
+    harness <a href="https://github.com/ttfblab/benchmarks/tree/{{ r.harness.commit }}">{{ r.harness.commit.slice(0,7) }}</a> &middot;
+    <a href="https://github.com/ttfblab/benchmarks/blob/{{ benchmarks.sha }}/results/{{ r.generated_at | short(10) }}/{{ r._file }}">raw JSON</a>
+  </p>
+</div>
+{% endfor %}
+
+<div class="card caveat">
+  <b>Read this before quoting the warm number.</b>
+  <p>fly.io's smallest shared tier burns its CPU burst credits in about a minute under a 5-client sustained crawl (measured 92% CPU steal) and needs ~12 minutes idle to recover. The warm p95 above is unthrottled with a throttle cliff at its tail; the cold run was taken while the box was still partially throttled plus bootstrap-cold. "Warm TTFB from idle" and "TTFB under sustained load" are different claims — methodology v1 will state which this series reports and when.</p>
+</div>
+
+<p class="dim">One datum so far. Monthly series begin when the probe fleet widens; methodology lands as <code>methodology/v1</code> in the evidence repo.</p>
