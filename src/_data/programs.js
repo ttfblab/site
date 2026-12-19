@@ -19,9 +19,8 @@ export default {
       match: /^flyio/,
       name: "fly.io",
       type: "referral",
-      // Tom's link from https://fly.io/user/referrals (fly.io/r/<code>).
-      // Until it is filled in, the host name renders unlinked.
-      url: process.env.FLY_REFERRAL_URL || "",
+      // Tom's link from https://fly.io/user/referrals (public-shareable).
+      url: "https://fly.io/r/mw5brmqp",
       terms:
         "give $20 / get $20 in Fly.io account credit; our $20 posts after the referred account's first paid invoice of $5 or more; max 5 referral credits per month; credit expires after 12 months",
       benefit: "platform account credit, not money",
