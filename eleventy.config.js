@@ -1,7 +1,6 @@
-const { EleventyHtmlBasePlugin } = await import("@11ty/eleventy");
-
 export default function (eleventyConfig) {
-  eleventyConfig.addPlugin(EleventyHtmlBasePlugin);
+  // No EleventyHtmlBasePlugin: the |url filter already applies the path
+  // prefix; the plugin would apply it a second time on output.
 
   // Self-hosted brand fonts (OFL): IBM Plex Sans 700 display/wordmark,
   // IBM Plex Mono 400 code/harness, Inter 400/600 body+tables.
