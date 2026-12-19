@@ -24,9 +24,8 @@
   <a class="brand" href="{{ '/' | url }}" aria-label="TTFBLab home">{% include "wordmark.njk" %}</a>
   <nav>
     <a href="{{ '/results/' | url }}">Results</a>
-    <a href="{{ '/methodology/' | url }}">Methodology</a>
+    <a href="{{ '/methodology/' | url }}">Method</a>
     <a href="{{ '/blabs/' | url }}">Blabs</a>
-    <a href="{{ '/about/' | url }}">About</a>
     <button id="theme-toggle" type="button" aria-label="Toggle light/dark theme" title="Toggle theme">◐</button>
   </nav>
 </header>
@@ -34,6 +33,11 @@
 {{ content | safe }}
 </main>
 <footer class="site-footer">
+  <nav class="footer-nav">
+    <a href="{{ '/about/' | url }}">About</a>
+    <a href="https://github.com/ttfblab">GitHub</a>
+    <a href="{{ '/llms.txt' | url }}">llms.txt</a>
+  </nav>
   <p>Evidence: <a href="https://github.com/ttfblab/benchmarks/tree/{{ benchmarks.sha }}">ttfblab/benchmarks @ {{ benchmarks.sha.slice(0,7) }}</a>
      &middot; results fetched {{ benchmarks.fetched_at | short(16) }}Z
      &middot; every number traces to a signed commit.</p>
