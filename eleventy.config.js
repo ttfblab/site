@@ -26,6 +26,10 @@ export default function (eleventyConfig) {
     v == null ? "—" : (v * 100).toFixed(2) + "%"
   );
   eleventyConfig.addFilter("short", (v, n) => String(v ?? "").slice(0, n));
+  // Find the monetization program (if any) whose match regex fits a host label.
+  eleventyConfig.addFilter("programFor", (host, programs) =>
+    (programs || []).find((p) => new RegExp(p.match).test(host)) || null
+  );
 
   return {
     dir: { input: "src", output: "_site", includes: "_includes", data: "_data" },

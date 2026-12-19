@@ -7,9 +7,15 @@ description: Every measurement, with its raw evidence file. Rendered from ttfbla
 <h1>Results</h1>
 <p>Rendered from <a href="https://github.com/ttfblab/benchmarks/tree/{{ benchmarks.sha }}/results">ttfblab/benchmarks @ {{ benchmarks.sha.slice(0,7) }}</a>. Each block links to the canonical JSON; the page is a view, the repo is the record.</p>
 
+{% set disclosureTypes = [] %}
 {% for r in benchmarks.results %}
+{% set prog = r.host | programFor(programs.programs) %}
+{% if prog and prog.url and prog.type not in disclosureTypes %}{% set disclosureTypes = disclosureTypes.concat([prog.type]) %}{% endif %}
 <div class="card">
-  <h2 style="margin-top:0">{{ r.host }} — {{ r.scenario }} <span class="dim">({{ r.generated_at | short(16) }}Z)</span></h2>
+  <h2 style="margin-top:0">
+    {% if prog and prog.url %}<a href="{{ prog.url }}" rel="sponsored nofollow">{{ r.host }}</a> <span class="chip">{{ prog.type == 'referral' and 'ref' or 'aff' }}</span>{% else %}{{ r.host }}{% endif %}
+    — <span class="dim">{{ r.scenario }}</span> <span class="dim">({{ r.generated_at | short(16) }}Z)</span>
+  </h2>
   <table>
     <thead><tr><th>metric</th><th class="num">value</th><th>note</th></tr></thead>
     <tbody>
@@ -33,5 +39,18 @@ description: Every measurement, with its raw evidence file. Rendered from ttfbla
   <b>Read this before quoting the warm number.</b>
   <p>fly.io's smallest shared tier burns its CPU burst credits in about a minute under a 5-client sustained crawl (measured 92% CPU steal) and needs ~12 minutes idle to recover. The warm p95 above is unthrottled with a throttle cliff at its tail; the cold run was taken while the box was still partially throttled plus bootstrap-cold. "Warm TTFB from idle" and "TTFB under sustained load" are different claims — methodology v1 will state which this series reports and when.</p>
 </div>
+
+{% if disclosureTypes.length %}
+<div class="card note">
+  <b>Monetization disclosure.</b>
+  {% if 'referral' in disclosureTypes %}
+  <p>Host names marked <span class="chip">ref</span> are referral links. If you sign up through one, both sides receive Fly.io <b>account credit — platform credit, not money</b> (give $20 / get $20; ours posts after your first paid invoice of $5+; terms verified 2026-12-18 on fly.io). Credit an account isn't a commission: it can't be spent anywhere else.</p>
+  {% endif %}
+  {% if 'affiliate' in disclosureTypes %}
+  <p>Host names marked <span class="chip">aff</span> are affiliate links. If you sign up through one we earn a commission at no cost to you.</p>
+  {% endif %}
+  <p>Neither changes what we measure or show: the table above is generated from the results JSON alone, and the <a href="https://github.com/ttfblab/benchmarks">evidence repo</a> contains no links of any kind.</p>
+</div>
+{% endif %}
 
 <p class="dim">One datum so far. Monthly series begin when the probe fleet widens; methodology lands as <code>methodology/v1</code> in the evidence repo.</p>

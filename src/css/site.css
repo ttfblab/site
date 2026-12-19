@@ -125,6 +125,18 @@ td.num, th.num { text-align: right; }
 
 .caveat { border-left: 3px solid var(--fail); }
 .note { border-left: 3px solid var(--series-2); }
+.chip {
+  display: inline-block;
+  font-size: 0.65rem;
+  font-weight: 600;
+  font-family: "IBM Plex Sans", sans-serif;
+  letter-spacing: 0.06em;
+  vertical-align: 0.35em;
+  padding: 0.05rem 0.35rem;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: var(--muted);
+}
 
 /* Home hero */
 .hero p.lede { font-size: 1.15rem; max-width: 44rem; }
